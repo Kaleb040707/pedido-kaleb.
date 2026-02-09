@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Romántica para Pamela</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            color: #d63384;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 1s ease;
+        }
+        .screen {
+            display: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+        .screen.active {
+            display: block;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #ff6b9d;
+        }
+        p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        #yes {
+            background: #ff6b9d;
+            color: white;
+        }
+        #yes:hover {
+            background: #e55a8b;
+            transform: scale(1.1);
+        }
+        #no {
+            background: #ffb3ba;
+            color: #d63384;
+            position: relative;
+        }
+        #no:hover {
+            transform: scale(0.8);
+        }
+        .hearts {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 2em;
+            animation: float 2s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .candlelight {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            color: #d63031;
+        }
+        .final {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+        }
+        .final h1 {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            color: #ff6b9d;
+            animation: floatUp 5s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        /* Responsive para móvil */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            p {
+                font-size: 1em;
+            }
+            button {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla 1 -->
+    <div class="screen active" id="screen1">
+        <div class="hearts">💘</div>
+        <h1>Pamela, ¿quieres ser mi primer San Valentín…<br>para esta vez y para siempre? 💘</h1>
+        <p>¿Quieres venir conmigo a una cita muy especial?</p>
+        <div class="buttons">
+            <button id="yes">Sí, quiero 💖</button>
+            <button id="no">No</button>
+        </div>
+    </div>
+
+    <!-- Pantalla 2 -->
+    <div class="screen candlelight" id="screen2">
+        <div class="hearts">🕯️</div>
+        <h1>Nuestra cita será el día de San Valentín<br>a las 19:00 🕯️<br>en Candlelight – Alcalá de Henares ✨</h1>
+        <button id="continue1">Continuar 💕</button>
+    </div>
+
+    <!-- Pantalla 3 -->
+    <div class="screen" id="screen3">
+        <div class="hearts">❤️</div>
+        <h1>Pamela, te amo muchísimo.<br>Me haces increíblemente feliz<br>y soy muy afortunado de tenerte en mi vida.<br>Gracias por ser tú y por estar conmigo ❤️</h1>
+        <button id="continue2">Última sorpresa 💘</button>
+    </div>
+
+    <!-- Pantalla Final -->
+    <div class="screen final" id="screen4">
+        <div class="floating-hearts" id="hearts-container"></div>
+        <h1>Te amo, mi princesa 👑💖</h1>
+    </div>
+
+    <script>
+        const screens = document.querySelectorAll('.screen');
+        const yesButton = document.getElementById('yes');
+        const noButton = document.getElementById('no');
+        const continue1 = document.getElementById('continue1');
+        const continue2 = document.getElementById('continue2');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        // Función para mover el botón "No" aleatoriamente
+        function moveNoButton() {
+            const screenRect = document.getElementById('screen1').getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            const maxX = screenRect.width - buttonRect.width - 40; // Margen
+            const maxY = screenRect.height - buttonRect.height - 40;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noButton.style.position = 'absolute';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Eventos para el botón "No"
+        noButton.addEventListener('mouseover', moveNoButton);
+        noButton.addEventListener('touchstart', moveNoButton);
+
+        // Navegación entre pantallas
+        yesButton.addEventListener('click', () => {
+            screens[0].classList.remove('active');
+            screens[1].classList.add('active');
+        });
+
+        continue1.addEventListener('click', () => {
+            screens[1].classList.remove('active');
+            screens[2].classList.add('active');
+        });
+
+        continue2.addEventListener('click', () => {
+            screens[2].classList.remove('active');
+            screens[3].classList.add('active');
+            // Iniciar animación de corazones flotantes
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heartsContainer.appendChild(heart);
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
